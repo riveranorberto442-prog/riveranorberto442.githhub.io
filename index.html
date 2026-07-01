@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estudio Integral del PET en el Estado de Veracruz - Proyecto Bachillerato</title>
+    
+    <!-- ==========================================
+         SECCIÓN CSS: DISEÑO Y ESTILOS VISUALES
+         ========================================== -->
+    <style>
+        /* PANTALLA DE BIENVENIDA (SPLASH SCREEN) */
+        #pantalla-bienvenida {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2C3E50, #1ABC9C);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999; /* Asegura que esté por encima de todo */
+            color: #FFFFFF;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            transition: opacity 0.8s ease, visibility 0.8s; /* Animación de desvanecimiento */
+        }
+
+        #pantalla-bienvenida h1 {
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+        }
+
+        #pantalla-bienvenida p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Botón interactivo de la bienvenida */
+        .btn-entrar {
+            background-color: #FFFFFF;
+            color: #2C3E50;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-entrar:hover {
+            background-color: #16A085;
+            color: #FFFFFF;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Clase de JS para ocultar la pantalla con suavidad */
+        .ocultar-bienvenida {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* ESTILOS GENERALES DEL CONTENIDO */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #F4F6F6;
+            color: #2C3E50;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Encabezado llamativo */
+        header {
+            background: linear-gradient(135deg, #1ABC9C, #2C3E50);
+            color: #FFFFFF;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            letter-spacing: 1px;
+        }
+
+        header h3 {
+            margin: 10px 0 0 0;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* Menú de Navegación Fijo (Sticky) */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Estilos para los enlaces del menú */
+        nav table td a {
+            color: #FFFFFF;
+            text-decoration: none;
+            display: block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        /* Efecto cuando pasas el mouse por el menú */
+        nav table td a:hover {
+            background-color: #16A085;
+            transform: scale(1.05);
+        }
+
+        /* Animación suave al hacer clic en las secciones */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Estilo elegante para todas tus tablas de contenido */
+        table[border="1"] {
+            border-collapse: collapse;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        table[border="1"] th, table[border="1"] td {
+            border: 1px solid #EAECEE;
+            padding: 14px;
+        }
+
+        /* Efecto de iluminación en las filas de las tablas */
+        table[border="1"] tr:hover {
+            background-color: #F9EBEA !important; 
+            transition: background 0.2s;
+        }
+
+        /* Estilo para las imágenes */
+        img {
+            border-radius: 8px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Efecto de zoom en las imágenes al pasar el mouse */
+        img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Alerta interactiva flotante de JavaScript */
+        .alerta-ecologica {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #2C3E50;
+            color: #FFFFFF;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 2000;
+            font-size: 0.9em;
+            border-left: 5px solid #1ABC9C;
+            display: none; 
+        }
+
+        .alerta-ecologica button {
+            background: #1ABC9C;
+            border: none;
+            color: white;
+            padding: 4px 10px;
+            margin-left: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================================
+         PANTALLA DE BIENVENIDA ANTES DE ENTRAR
+         ========================================== -->
+    <div id="pantalla-bienvenida">
+        <h1>PROYECTO PET COBAEV</h1>
+        <p>Innovación Tecnológica y Conciencia Ecológica en Veracruz</p>
+        <button class="btn-entrar" onclick="ingresarAlSitio()">Entrar al Proyecto</button>
+    </div>
+
+
+    <!-- CONTENIDO ORIGINAL DE TU PÁGINA -->
+    <header>
+        <br>
+        <h1>ANÁLISIS DE LA PROBLEMÁTICA Y EVOLUCIÓN DEL PET EN VERACRUZ</h1>
+        <h3>Un enfoque escolar sobre Ecología, Economía Circular e Innovación Regional</h3>
+        <br>
+    </header>
+
+    <nav>
+        <table border="0" width="100%" bgcolor="#1ABC9C" cellpadding="12" cellspacing="0">
+            <tr align="center">
+                <td><a href="#impacto"><b>Impacto y Persistencia</b></a></td>
+                <td><a href="#economia"><b>Economía Circular</b></a></td>
+                <td><a href="#versatilidad"><b>Versatilidad Industrial</b></a></td>
+                <td><a href="#proceso"><b>Proceso de Reciclaje</b></a></td>
+                <td><a href="#alternativas"><b>Alternativas</b></a></td>
+                <td><a href="#oceanos"><b>Contaminación Oceánica</b></a></td>
+                <td><a href="#innovacion"><b>Innovación Estatal</b></a></td>
+                <td><a href="#sociales"><b>Iniciativas Sociales</b></a></td>
+            </tr>
+        </table>
+    </nav>
+
+    <br><br><br>
+
+    <section id="impacto">
+        <table border="0" width="90%" align="center" cellpadding="15">
+            <tr>
+                <td align="justify">
+                    <h2>1. Impacto Ambiental y Persistencia del PET</h2>
+                    <hr color="#1ABC9C" size="3">
+                    <br>
+                    <p>
+                        El Polietileno Tereftalato (PET) es un polímero plástico que ha transformado el consumo humano, pero su huella ecológica es alarmante. En el estado de Veracruz, las dinámicas de consumo rápido provocan el desecho masivo de millones de envases diariamente. La propiedad física fundamental que vuelve al PET un peligro ambiental es su **resistencia química extrema** a los agentes descomponedores naturales.
+                    </p>
+                    <p>
+                        Los enlaces químicos que constituyen las cadenas de PET son sumamente estables. Esto significa que las bacterias, hongos y la radiación solar común no pueden fragmentar el material con facilidad. Un envase que es abandonado en una calle de Poza Rica, Xalapa, o en las playas del Puerto de Veracruz, tardará siglos en integrarse al entorno de forma natural, rompiéndose únicamente en partículas más pequeñas denominadas microplásticos.
+                    </p>
+                    <br><br>
+                    
+                    <table border="1" width="100%" cellpadding="10" cellspacing="0" bgcolor="#FFFFFF">
+                        <tr bgcolor="#EAECEE">
+                            <th width="30%">Indicador Ambiental</th>
+                            <th>Detalle de la Problemática Real</th>
+                        </tr>
+                        <tr>
+                            <td><b>Tiempo de degradación estimado:</b></td>
+                            <td>Entre 450 y 500 años en condiciones terrestres estándar, prolongándose si queda enterrado.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Factores de aceleración:</b></td>
+                            <td>Exposición directa a la radiación UV en zonas de altas temperaturas como el sur de Veracruz (Minatitlán, Coatzacoalcos).</td>
+                        </tr>
+                        <tr>
+                            <td><b>Consecuencias urbanas:</b></td>
+                            <td>Obstrucción severa de redes de drenaje pluvial, potenciando inundaciones graves durante la temporada de huracanes.</td>
+                        </tr>
+                    </table>
+                    
+                    <br><br>
+                    <center>
+                        <img src="img/impacto_pet.jpg" alt="Contaminación por PET en terrenos de Veracruz" width="550" height="280">
+                        <br>
+                        <small><i>Imagen 1.1: Acumulación de residuos plásticos en zonas con deficiente gestión de basura.</i></small>
+                    </center>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <br><br><br><hr width="80%"><br><br><br>
+
+    <section id="economia">
+        <table border="0" width="90%" align="center" cellpadding="15">
+            <tr>
+                <td align="justify">
+                    <h2>2. Reciclaje y Economía Circular</h2>
+                    <hr color="#1ABC9C" size="3">
+                    <br>
+                    <p>
+                        Frente a la crisis lineal de "tomar, usar y desechar", la <strong>Economía Circular</strong> se presenta como el modelo económico y ecológico indispensable para rescatar los ecosistemas veracruzanos. Este paradigma dicta que el valor de los productos y materiales se mantenga en la economía durante el mayor tiempo posible, reduciendo al mínimo la generación de residuos y la extracción de nueva materia prima virgen.
+                    </p>
+                    <p>
+                        En Veracruz, el reciclaje del PET bajo el esquema circular implica que una botella desechada en Córdoba no sea vista como basura, sino como un recurso valioso para iniciar un nuevo ciclo productivo. Al reintroducir las resinas plásticas recuperadas en las cadenas de suministro, se reduce drásticamente el consumo de petróleo crudo y agua requeridos para sintetizar plástico nuevo.
+                    </p>
+                    <br><br>
+
+                    <table border="1" width="100%" cellpadding="10" cellspacing="0" bgcolor="#FFFFFF">
+                        <tr bgcolor="#D5F5E3">
+                            <th>Aspecto del Modelo</th>
+                            <th>Economía Lineal Tradicional</th>
+                            <th>Economía Circular del PET</th>
+                        </tr>
+                        <tr>
+                            <td><b>Origen del Material</b></td>
+                            <td>Extracción de combustibles fósiles (petróleo crudo refinado).</td>
+                            <td>Recolección y procesamiento de envases post-consumo ya existentes.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Destino Final</b></td>
+                            <td>Rellenos sanitarios, basureros clandestinos o ecosistemas fluviales.</td>
+                            <td>Transformación en nuevas botellas, textiles o insumos industriales.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Gasto de Energía</b></td>
+                            <td>Alto consumo energético en plantas petroquímicas primarias.</td>
+                            <td>Ahorro de hasta un 60% de energía en procesos de fundición secundaria.</td>
+                        </tr>
+                    </table>
+
+                    <br><br>
+                    <center>
+                        <img src="img/economia_circular.jpg" alt="Esquema del ciclo del reciclaje" width="500" height="300">
+                        <br>
+                        <small><i>Imagen 2.1: El flujo constante del plástico reciclado reduce la necesidad de materias primas vírgenes.</i></small>
+                    </center>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <br><br><br><hr width="80%"><br><br><br>
+
+    <section id="versatilidad">
+        <table border="0" width="90%" align="center" cellpadding="15">
+            <tr>
+                <td align="justify">
+                    <h2>3. Versatilidad Industrial del PET</h2>
+                    <hr color="#1ABC9C" size="3">
+                    <br>
+                    <p>
+                        La razón por la cual el PET domina el mercado veracruzano y global no es una casualidad; responde a sus extraordinarias propiedades físico-mecánicas que lo dotan de una <ins>versatilidad industrial inigualable</ins>. Es un material cristalino, lo que permite ver el contenido del envase, además de poseer una altísima resistencia a los impactos directos y a la presión de gases internos, rasgo indispensable para la industria refresquera mexicana.
+                    </p>
+                    <p>
+                        A nivel industrial, el PET es un polímero termoplástico. Esto significa que puede ser fundido y moldeado repetidas veces sin sufrir una degradación catastrófica e inmediata de sus propiedades. Esta característica facilita que sea procesado mediante inyección, soplado o extrusión, adaptándose a formas complejas de botellas, bandejas de alimentos, fibras textiles delgadas e hilos de alta resistencia.
+                    </p>
+                    <br><br>
+
+                    <table border="1" width="100%" cellpadding="10" cellspacing="0" bgcolor="#FFFFFF">
+                        <tr bgcolor="#EBF5FB">
+                            <th width="25%">Propiedad Industrial</th>
+                            <th>Beneficio Técnico</th>
+                            <th>Aplicación Común en el Comercio Veracruzano</th>
+                        </tr>
+                        <tr>
+                            <td><b>Transparencia</b></td>
+                            <td>Permite la inspección visual de la pureza de los líquidos por parte del consumidor.</td>
+                            <td>Embotellado de agua purificada, jugos de cítricos y aceites de cocina.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Barrera de Gases</b></td>
+                            <td>Evita la fuga del dióxido de carbono y bloquea la entrada del oxígeno exterior.</td>
+                            <td>Envasado de refrescos carbonatados de alta demanda masiva.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Impermeabilidad</b></td>
+                            <td>No absorbe humedad externa ni interactúa químicamente con el contenido interior.</td>
+                            <td>Contenedores para productos de limpieza del hogar, champús y cosméticos.</td>
+                        </tr>
+                    </table>
+
+                    <br><br>
+                    <center>
+                        <img src="img/industrial_pet.jpg" alt="Línea de soplado e inyección de botellas" width="550" height="280">
+                        <br>
+                        <small><i>Imagen 3.1: Procesos automatizados de moldeo por soplado industrial de preformas de PET.</i></small>
+                    </center>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <br><br><br><hr width="80%"><br><br><br>
+
+    <section id="proceso">
+        <table border="0" width="90%" align="center" cellpadding="15">
+            <tr>
+                <td align="justify">
+                    <h2>4. El Proceso de Reciclaje Técnico paso a paso</h2>
+                    <hr color="#1ABC9C" size="3">
+                    <br>
+                    <p>
+                        El reciclaje del PET no es un evento simple de fundición; requiere un riguroso proceso físico-químico secuencial para garantizar que la materia resultante cumpla con los estándares sanitarios internacionales, especialmente si se destinará al grado alimenticio "botella a botella" en las plantas procesadoras que captan el material de las regiones veracruzanas.
+                    </p>
+                    <p>
+                        A continuación se presenta de forma estructurada e instructiva el orden cronológico estricto que siguen las botellas una vez que ingresan a los centros formales de acopio y plantas de reciclado industrial en nuestro país:
+                    </p>
+                    <br><br>
+
+                    <table border="1" width="100%" cellpadding="10" cellspacing="0" bgcolor="#FFFFFF">
+                        <tr bgcolor="#FEF9E7">
+                            <th width="15%">Etapa Secuencial</th>
+                            <th width="25%">Nombre de la Fase</th>
+                            <th>Descripción Detallada del Proceso Mecánico</th>
+                        </tr>
+                        <tr>
+                            <td align="center"><b>Paso 1</b></td>
+                            <td><mark>Acopio y Compactación</mark></td>
+                            <td>Recolección de envases por recolectores urbanos, traslado a centros locales y prensado en pacas de gran tamaño para optimizar transporte.</td>
+                        </tr>
+                        <tr>
+                            <td align="center"><b>Paso 2</b></td>
+                            <td><mark>Separación Física</mark></td>
+                            <td>Desarticulación de pacas y filtrado manual o mediante sensores ópticos para remover tapas (de polipropileno) y etiquetas (de PVC o papel).</td>
+                        </tr>
+                        <tr>
+                            <td align="center"><b>Paso 3</b></td>
+                            <td><mark>Trituración (Molienda)</mark></td>
+                            <td>Las botellas limpias pasan por cuchillas mecánicas de alta velocidad que reducen el envase entero a pequeñas ojuelas o "flakes" plásticos.</td>
+                        </tr>
+                        <tr>
+                            <td align="center"><b>Paso 4</b></td>
+                            <td><mark>Lavado y Desinfección</mark></td>
+                            <td>Lavado de las hojuelas en tinas industriales con sosa cáustica y surfactantes a altas temperaturas para disolver pegamentos y restos orgánicos.</td>
+                        </tr>
+                        <tr>
+                            <td align="center"><b>Paso 5</b></td>
+                            <td><mark>Pelletización</mark></td>
+                            <td>Fundición controlada de las hojuelas limpias en una extrusora para formar filamentos que se cortan en granos pequeños llamados "pellets", listos para reusarse.</td>
+                        </tr>
+                    </table>
+
+                    <br><br>
+                    <center>
+                        <img src="img/proceso_hojuelas.jpg" alt="Hojuelas de PET lavadas y trituradas" width="500" height="280">
+                        <br>
+                        <small><i>Imagen 4.1: El plástico reducido a hojuelas limpias listas para el proceso final de extrusión.</i></small>
+                    </center>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <br><br><br><hr width="80%"><br><br><br>
+
+    <section id="alternativas">
+        <table border="0" width="90%" align="center" cellpadding="15">
+            <tr>
+                <td align="justify">
+                    <h2>5. Alternativa a Otros Materiales de Envasado</h2>
+                    <hr color="#1ABC9C" size="3">
+                    <br>
+                    <p>
+                        Para valorar adecuadamente el PET, es necesario compararlo de forma objetiva contra los materiales tradicionales que dominaron los mercados antes de la revolución de los polímeros artificiales, tales como el vidrio, el aluminio y el cartón encerado. La adopción comercial del PET se debió principalmente a consideraciones de eficiencia logística y seguridad en el manejo logístico masivo de mercancías.
+                    </p>
+                    <p>
+                        Desde una perspectiva energética, el transporte de líquidos en botellas de vidrio implica mover toneladas extras de peso muerto debido al propio envase, lo cual incrementa el consumo de combustibles y las emisiones vehiculares en las carreteras del estado de Veracruz. Sin embargo, los materiales tradicionales poseen ventajas notables en tasas de reutilización directa, generando un debate ecológico permanente.
+                    </p>
+                    <br><br>
+
+                    <table border="1" width="100%" cellpadding="10" cellspacing="0" bgcolor="#FFFFFF">
+                        <tr bgcolor="#F5EEF8">
+                            <th>Material de Envase</th>
+                            <th>Ventajas sobre el PET</th>
+                            <th>Desventajas Técnicas y Comerciales</th>
+                        </tr>
+                        <tr>
+                            <td><b>Vidrio</b></td>
+                            <td>Químicamente inerte, 100% reciclable de forma infinita sin perder calidad, opción de lavado y reutilización directa.</td>
+                            <td>Sumamente frágil, pesado para el transporte en masa y requiere temperaturas de fundición críticamente altas (más de 1500°C).</td>
+                        </tr>
+                        <tr>
+                            <td><b>Aluminio</b></td>
+                            <td>Excelente barrera contra la luz solar, ligereza física y una infraestructura de reciclaje altamente rentable.</td>
+                            <td>Proceso de extracción minera de bauxita altamente destructivo para los suelos y coste inicial de fabricación elevado.</td>
+                        </tr>
+                        <tr>
+                            <td><b>PET (Plástico)</b></td>
+                            <td>Irrompible ante caídas, bajísimo peso volumétrico, moldeable a cualquier diseño y costos de producción reducidos.</td>
+                            <td>Degradación química lenta (siglos de persistencia) y pérdida de calidad si se recicla repetidas veces mecánicamente.</td>
+                        </tr>
+                    </table>
+
+                    <br><br>
+                    <center>
+                        <img src="img/comparativa_materiales.jpg" alt="Líneas de envases de vidrio y plástico" width="550" height="280">
+                        <br>
+                        <small><i>Imagen 5.1: El balance entre peso, costo logístico y huella de carbono define la selección del material industrial.</i></small>
+                    </center>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <br><br><br><hr width="80%"><br><br><br>
+
+    <section id="oceanos">
+        <table border="0" width="90%" align="center" cellpadding="15">
+            <tr>
+                <td align="justify">
+                    <h2>6. Contaminación Oceánica en el Golfo de México</h2>
+                    <hr color="#1ABC9C" size="3">
+                    <br>
+                    <p>
+                        Veracruz posee una extensa franja costera que colinda con el Golfo de México. Esto convierte al estado en un point crítico de recepción y generación de desechos marinos. Debido a la densa red hidrológica del estado (compuesta por ríos caudalosos como el Pánuco, Tuxpan, Cazones, Tecolutla, Nautla, Jamapa, Papaloapan y Coatzacoalcos), miles de toneladas de botellas de PET desechadas de manera incorrecta en el interior de los municipios son arrastradas por las corrientes fluviales directo hacia el océano.
+                    </p>
+                    <p>
+                        Una vez en el mar, la acción combinada del oleaje violento, el agua salada y la intensa radiación solar fragmentan las botellas plásticas en filamentos diminutos. Estos <strong>microplásticos</strong> absorben toxinas orgánicas del agua marina y entran directamente en la cadena alimenticia de peces, crustáceos y moluscos, terminando finalmente en los platos de las familias veracruzanas que consumen mariscos locales.
+                    </p>
+                    <br><br>
+
+                    <table border="1" width="100%" cellpadding="10" cellspacing="0" bgcolor="#FFFFFF">
+                        <tr bgcolor="#EAF2F8">
+                            <th width="30%">Ecosistema Costero Veracruzano</th>
+                            <th>Efecto Directo de la Presencia de Residuos de PET</th>
+                        </tr>
+                        <tr>
+                            <td><b>Sistema Arrecifal Veracruzano (SAV):</b></td>
+                            <td>Las botellas y fragmentos plásticos se asientan sobre las colonias de coral, bloqueando la luz solar indispensable y fragmentando las estructuras vivas.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Manglares y Estuarios:</b></td>
+                            <td>Las raíces entrelazadas de los mangles en zonas como Alvarado o Tecolutla actúan como trampas físicas de basura plástica, alterando los nidos de fauna costera.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Zonas de Playa Turística:</b></td>
+                            <td>Pérdida drástica del valor estético y paisajístico en playas de Boca del Río, Veracruz y la Costa Esmeralda, mermando los ingresos por turismo local.</td>
+                        </tr>
+                    </table>
+
+                    <br><br>
+                    <center>
+                        <img src="img/contaminacion_marina.jpg" alt="Residuos plásticos en playa de Veracruz" width="550" height="280">
+                        <br>
+                        <small><i>Imagen 6.1: Botellas de plástico flotando e integrándose negativamente a las arenas de las playas estatales.</i></small>
+                    </center>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <br><br><br><hr width="80%"><br><br><br>
+
+    <section id="innovacion">
+        <table border="0" width="90%" align="center" cellpadding="15">
+            <tr>
+                <td align="justify">
+                    <h2>7. Innovación Veracruzana en la Reutilización del PET</h2>
+                    <hr color="#1ABC9C" size="3">
+                    <br>
+                    <p>
+                        No todo el panorama es desalentador; el estado de Veracruz destaca por el talento científico e inventivo de sus estudiantes y académicos. Ante la problemática del acumulamiento de PET, diversas instituciones educativas de nivel superior y tecnológico han desarrollado proyectos científicos orientados a transformar este residuo en insumos útiles de alto valor agregado para la sociedad.
+                    </p>
+                    <p>
+                        Una de las ramas con mayor avance es la **arquitectura e ingeniería civil sustentable**. Diversos laboratorios de investigación veracruzanos han perfeccionado técnicas para triturar el PET post-consumo e incorporarlo de forma homogénea en mezclas de concreto y mortero. Esto permite la creación de bloques de construcción o ladrillos ecológicos que aíslan el calor de mejor manera y disminuyen los costos económicos de edificación habitacional.
+                    </p>
+                    <br><br>
+
+                    <table border="1" width="100%" cellpadding="10" cellspacing="0" bgcolor="#FFFFFF">
+                        <tr bgcolor="#FDEDEC">
+                            <th width="30%">Línea de Investigación Estatal</th>
+                            <th>Mecanismo Tecnológico Aplicado</th>
+                            <th>Impacto Social Esperado</th>
+                        </tr>
+                        <tr>
+                            <td><b>Ladrillos y Bloques de PET:</b></td>
+                            <td>Sustitución selectiva de grava y arena fina por hojuelas de plástico triturado compactado en moldes de cemento hidráulico.</td>
+                            <td>Construcción de viviendas populares de bajo costo con alta resistencia sísmica y aislamiento térmico óptimo.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Impermeabilizantes Ecológicos:</b></td>
+                            <td>Disolución química controlada de resinas plásticas de PET mediante disolventes orgánicos reciclados para crear capas protectoras fluidas.</td>
+                            <td>Protección duradera de techos contra las intensas filtraciones de lluvia características del clima tropical húmedo.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Artesanías y Textiles Sostenibles:</b></td>
+                            <td>Hilado artesanal e industrializado de fibras derivadas de botellas transparentes fundidas a baja escala en talleres regionales.</td>
+                            <td>Generación de fuentes alternativas de autoempleo e ingresos económicos en comunidades rurales vulnerables.</td>
+                        </tr>
+                    </table>
+
+                    <br><br>
+                    <center>
+                        <img src="img/innovacion_ladrillos.jpg" alt="Muestras de bloques de concreto con plástico" width="500" height="280">
+                        <br>
+                        <small><i>Imagen 7.1: El plástico triturado reincorporado con éxito dentro de materiales de construcción civil modernos.</i></small>
+                    </center>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <br><br><br><hr width="80%"><br><br><br>
+
+    <section id="sociales">
+        <table border="0" width="90%" align="center" cellpadding="15">
+            <tr>
+                <td align="justify">
+                    <h2>8. Iniciativas Sociales y Educativas en el Estado</h2>
+                    <hr color="#1ABC9C" size="3">
+                    <br>
+                    <p>
+                        La solución de raíz al problema de la contaminación por plásticos requiere una profunda transformación cultural que nazca desde las aulas escolares. En el subsistema del Bachillerato del Estado de Veracruz se promueven activamente campañas permanentes de educación ambientas destinadas a forjar un sentido ético en las nuevas generaciones respecto al manejo responsable de los residuos sólidos urbanos.
+                    </p>
+                    <p>
+                        A través de concursos locales e intercolegiales de recolección de PET, los planteles educativos logran desviar toneladas de botellas de los basureros públicos. El material acopiado comunitariamente es vendido directamente a corporaciones formales de reciclaje, y el dinero recaudado se reinvierte de forma transparente en el mejoramiento físico de las aulas, laboratorios y canchas deportivas de las propias instituciones de educación media superior.
+                    </p>
+                    <br><br>
+
+                    <table border="1" width="100%" cellpadding="10" cellspacing="0" bgcolor="#FFFFFF">
+                        <tr bgcolor="#F4F6F6">
+                            <th>Nombre de la Estrategia Escolar / Social</th>
+                            <th>Dinámica Operativa del Programa en Veracruz</th>
+                            <th>Resultados Comunitarios Verificables</th>
+                        </tr>
+                        <tr>
+                            <td><b>Programas Escolares de "Recicla en tu Plantel"</b></td>
+                            <td>Instalación de contenedores diferenciados en patios escolares para depositar exclusivamente envases plásticos limpios y aplastados.</td>
+                            <td>Reducción sustancial del volumen de basura diaria en escuelas y financiamiento de material didáctico deportivo.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Campañas Comunitarias de Limpieza Costera</b></td>
+                            <td>Convocatorias voluntarias los fines de semana coordinadas por asociaciones civiles locales para retirar plásticos de playas y ríos.</td>
+                            <td>Retiro directo de toneladas métricas de macroplásticos antes de que sufran fragmentación en el mar abierto.</td>
+                        </tr>
+                        <tr>
+                            <td><b>Talleres Populares de Reutilización Creativa</b></td>
+                            <td>Cursos comunitarios gratuitos para enseñar a niños y adultos a fabricar huertos urbanos colgantes utilizando botellas de PET.</td>
+                            <td>Fomento directo de la soberanía alimentaria urbana a pequeña escala y concientización vecinal activa.</td>
+                        </tr>
+                    </table>
+
+                    <br><br>
+                    <center>
+                        <img src="img/iniciativas_escolares.jpg" alt="Estudiantes organizando reciclaje" width="550" height="280">
+                        <br>
+                        <small><i>Imagen 8.1: La juventud estudiantil veracruzana participando activamente en brigadas de separación de materiales.</i></small>
+                    </center>
+                </td>
+            </tr>
+        </table>
+    </section>
+
+    <br><br><br><hr><br><br>
+
+    <footer>
+        <table border="0" width="100%" bgcolor="#2C3E50" cellpadding="20" cellspacing="0">
+            <tr>
+                <td align="center">
+                    <font color="#FFFFFF" face="Arial, sans-serif">
+                    <p><small>&copy; 2026 Proyecto Educativo de Nivel Bachillerato. Desarrollo de Código con HTML5 Académico Puro.</small></p>
+                        <p>Diseño enfocado a la preservación ecológica y el análisis de la contaminación por plásticos en el entorno veracruzano.</p>
+                        <br>
+                        <p><b>Direcciones y Enlaces Oficiales de Consulta Ambiental Externa:</b></p>
+                        <p>
+                            <a href="https://www.veracruz.gob.mx/medioambiente/" target="_blank" style="color: #1ABC9C;">Secretaría de Medio Ambiente de Veracruz (SEDEMA)</a> | 
+                            <a href="https://www.gob.mx/semarnat" target="_blank" style="color: #1ABC9C;">Secretaría de Medio Ambiente y Recursos Naturales (SEMARNAT)</a> | 
+                            <a href="https://www.ecoce.mx/" target="_blank" style="color: #1ABC9C;">Asociación Civil ECOCE de Reciclaje</a>
+                        </p>
+                    </font>
+                </td>
+            </tr>
+        </table>
+    </footer>
+
+    <!-- Contenedor del Mensaje Emergente de JavaScript -->
+    <div id="notificacionEco" class="alerta-ecologica">
+        🌱 <b>¿Sabías qué?</b> Reciclar PET reduce un 60% el gasto de energía en Veracruz.
+        <button onclick="cerrarAlerta()">Entendido</button>
+    </div>
+
+    <!-- ==========================================
+         SECCIÓN JAVASCRIPT: INTERACTIVIDAD
+         ========================================== -->
+    <script>
+        // Nueva función: Remueve la pantalla de bienvenida al hacer clic en el botón
+        function ingresarAlSitio() {
+            var splash = document.getElementById('pantalla-bienvenida');
+            splash.classList.add('ocultar-bienvenida');
+            
+            // Espera a que termine la animación (0.8 segundos) y activa la alerta flotante de abajo
+            setTimeout(function() {
+                document.getElementById('notificacionEco').style.display = 'block';
+            }, 3000);
+        }
+
+        // Función para cerrar la alerta ecológica flotante
+        function cerrarAlerta() {
+            document.getElementById('notificacionEco').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
